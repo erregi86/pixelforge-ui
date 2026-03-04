@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelForge UI - Design System Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-lime: #C4F0C8;
+      --color-lavender: #D4B5E8;
+      --color-sky: #B8E0F0;
+      --color-peach: #F0D9C8;
+      --color-mint: #C8F0E0;
+      --color-dark-lime: #6B9D77;
+      --color-dark-lavender: #8B6BA8;
+      --color-dark-sky: #6BA3C8;
+      --color-dark-peach: #C89968;
+      --color-dark-mint: #6BA89F;
+      --color-black: #1A1A24;
+      --color-dark-bg: #2D2D3D;
+      --color-light-bg: #F5F5F0;
+      --color-white: #FFFBF5;
+      --color-accent: #FF6B9D;
+      --font-pixel: 'Press Start 2P', monospace;
+      --font-mono: 'Courier New', monospace;
+      --shadow-px: 4px 4px 0px rgba(0,0,0,0.2);
+      --shadow-lg: 8px 8px 0px rgba(0,0,0,0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--color-light-bg);
+      color: var(--color-black);
+      transition: all 0.3s ease;
+    }
+
+    body.dark {
+      background-color: var(--color-black);
+      color: var(--color-white);
+    }
+
+    /* Header */
+    header {
+      background-color: var(--color-white);
+      border-bottom: 2px solid var(--color-dark-lime);
+      box-shadow: var(--shadow-px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    body.dark header {
+      background-color: var(--color-dark-bg);
+      border-bottom-color: var(--color-lime);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .logo {
+      font-family: var(--font-pixel);
+      font-size: 1.5rem;
+      color: var(--color-black);
+      white-space: nowrap;
+    }
+
+    body.dark .logo {
+      color: var(--color-white);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--color-dark-lime);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 4px;
+      color: var(--color-black);
+      box-shadow: var(--shadow-px);
+    }
+
+    body.dark .theme-toggle {
+      border-color: var(--color-lime);
+      background-color: var(--color-dark-bg);
+      color: var(--color-white);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-family: var(--font-pixel);
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-family: var(--font-pixel);
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--color-dark-lime);
+      padding-bottom: 0.5rem;
+    }
+
+    body.dark h2 {
+      border-bottom-color: var(--color-lime);
+    }
+
+    h3 {
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--color-white);
+      border: 2px solid var(--color-dark-lime);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-px);
+      transition: all 0.2s;
+    }
+
+    body.dark .card {
+      background-color: var(--color-dark-bg);
+      border-color: var(--color-lime);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    /* Grid */
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .component-showcase {
+      background-color: var(--color-light-bg);
+      border: 2px solid var(--color-dark-lime);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    body.dark .component-showcase {
+      background-color: var(--color-dark-bg);
+      border-color: var(--color-lime);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      border: 2px solid;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-px);
+      margin: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--color-lime);
+      color: var(--color-black);
+      border-color: var(--color-dark-lime);
+    }
+
+    body.dark .btn-primary {
+      background-color: var(--color-dark-lime);
+      color: var(--color-white);
+      border-color: var(--color-lime);
+    }
+
+    .btn:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+      transform: translateY(2px);
+    }
+
+    /* Input */
+    .input-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+
+    .input-demo label {
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+    }
+
+    .input-demo input {
+      padding: 0.75rem;
+      border: 2px solid var(--color-dark-lime);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      background-color: var(--color-white);
+      color: var(--color-black);
+    }
+
+    body.dark .input-demo input {
+      background-color: var(--color-black);
+      color: var(--color-white);
+      border-color: var(--color-lime);
+    }
+
+    .input-demo input:focus {
+      outline: none;
+      box-shadow: 0 0 20px rgba(196, 240, 200, 0.4);
+    }
+
+    /* Code Block */
+    .code-block {
+      background-color: var(--color-black);
+      color: var(--color-lime);
+      padding: 1rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      margin-top: 1rem;
+      border: 2px solid var(--color-dark-lime);
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-family: var(--font-pixel);
+      font-size: 0.5rem;
+      border: 2px solid;
+      border-radius: 4px;
+      margin: 0.25rem;
+    }
+
+    .badge-success {
+      background-color: rgba(127, 216, 184, 0.2);
+      border-color: #7FD8B8;
+      color: #7FD8B8;
+    }
+
+    .badge-warning {
+      background-color: rgba(255, 179, 71, 0.2);
+      border-color: #FFB347;
+      color: #FFB347;
+    }
+
+    .badge-error {
+      background-color: rgba(255, 107, 107, 0.2);
+      border-color: #FF6B6B;
+      color: #FF6B6B;
+    }
+
+    /* Color Palette */
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .color-box {
+      border: 2px solid var(--color-dark-lime);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    body.dark .color-box {
+      border-color: var(--color-lime);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--color-dark-lime);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    body.dark footer {
+      border-top-color: var(--color-lime);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1 class="logo">⚡ PixelForge UI</h1>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙 DARK MODE</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section style="text-align: center; margin-bottom: 3rem;">
+      <h1>PixelForge UI Documentation</h1>
+      <p style="font-family: var(--font-mono); font-size: 0.875rem; margin-top: 1rem;">
+        A retro-future design system with Game Boy pastels and pixel-perfect components.
+      </p>
+    </section>
+
+    <!-- Design Tokens -->
+    <section>
+      <h2>Design Tokens</h2>
+      
+      <h3>Color Palette</h3>
+      <div class="palette">
+        <div class="color-box" style="background-color: #C4F0C8;">
+          <div style="font-weight: bold;">Lime</div>
+          <div>#C4F0C8</div>
+        </div>
+        <div class="color-box" style="background-color: #D4B5E8;">
+          <div style="font-weight: bold;">Lavender</div>
+          <div>#D4B5E8</div>
+        </div>
+        <div class="color-box" style="background-color: #B8E0F0;">
+          <div style="font-weight: bold;">Sky</div>
+          <div>#B8E0F0</div>
+        </div>
+        <div class="color-box" style="background-color: #F0D9C8;">
+          <div style="font-weight: bold;">Peach</div>
+          <div>#F0D9C8</div>
+        </div>
+        <div class="color-box" style="background-color: #C8F0E0;">
+          <div style="font-weight: bold;">Mint</div>
+          <div>#C8F0E0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section>
+      <h2>Button</h2>
+      <div class="card">
+        <div class="component-showcase">
+          <button class="btn btn-primary">Press Start</button>
+          <button class="btn" style="background-color: var(--color-lavender); border-color: var(--color-dark-lavender);">Secondary</button>
+          <button class="btn" style="background-color: transparent; color: var(--color-black); border-color: var(--color-dark-lime);">Outline</button>
+        </div>
+        <div class="code-block">
+&lt;Button variant="primary" size="md"&gt;Press Start&lt;/Button&gt;
+&lt;Button variant="secondary"&gt;Secondary&lt;/Button&gt;
+&lt;Button variant="outline"&gt;Outline&lt;/Button&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Input -->
+    <section>
+      <h2>Input</h2>
+      <div class="card">
+        <div class="component-showcase">
+          <div class="input-demo">
+            <label>Username</label>
+            <input type="text" placeholder="Enter your username" />
+          </div>
+        </div>
+        <div class="code-block">
+&lt;Input 
+  label="Username" 
+  placeholder="Enter your username" 
+  required
+/&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Badge -->
+    <section>
+      <h2>Badge</h2>
+      <div class="card">
+        <div class="component-showcase">
+          <div>
+            <span class="badge badge-success">✓ Active</span>
+            <span class="badge badge-warning">⚠ Pending</span>
+            <span class="badge badge-error">✕ Error</span>
+          </div>
+        </div>
+        <div class="code-block">
+&lt;Badge variant="success"&gt;✓ Active&lt;/Badge&gt;
+&lt;Badge variant="warning"&gt;⚠ Pending&lt;/Badge&gt;
+&lt;Badge variant="error"&gt;✕ Error&lt;/Badge&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Card -->
+    <section>
+      <h2>Card</h2>
+      <div class="card">
+        <div class="component-showcase" style="text-align: left;">
+          <div class="card">
+            <h3>Player Stats</h3>
+            <p style="font-family: var(--font-mono); font-size: 0.75rem; margin-top: 0.5rem;">Level 42 | HP: 100/100</p>
+          </div>
+        </div>
+        <div class="code-block">
+&lt;Card title="Player Stats" subtitle="Level 42"&gt;
+  &lt;p&gt;HP: 100/100&lt;/p&gt;
+&lt;/Card&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <section>
+      <h2>Modal</h2>
+      <div class="card">
+        <div class="component-showcase">
+          <button class="btn btn-primary" onclick="alert('Modal would open here')">Open Modal</button>
+        </div>
+        <div class="code-block">
+&lt;Modal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  title="Confirm Action"
+&gt;
+  &lt;p&gt;Are you sure?&lt;/p&gt;
+&lt;/Modal&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Dropdown -->
+    <section>
+      <h2>Dropdown</h2>
+      <div class="card">
+        <div class="component-showcase">
+          <button class="btn btn-primary" onclick="alert('Dropdown would open here')">Menu ▼</button>
+        </div>
+        <div class="code-block">
+&lt;Dropdown
+  trigger={&lt;Button&gt;Menu&lt;/Button&gt;}
+  items={[
+    { id: '1', label: 'Edit', onClick: () => {} },
+    { id: '2', label: 'Delete', onClick: () => {} },
+  ]}
+/&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Tooltip -->
+    <section>
+      <h2>Tooltip</h2>
+      <div class="card">
+        <div class="component-showcase">
+          <button class="btn btn-primary" title="Helpful information">Hover me</button>
+        </div>
+        <div class="code-block">
+&lt;Tooltip content="Helpful information" placement="top"&gt;
+  &lt;Button&gt;Hover me&lt;/Button&gt;
+&lt;/Tooltip&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Navbar -->
+    <section>
+      <h2>Navbar</h2>
+      <div class="card">
+        <div style="border: 2px solid var(--color-dark-lime); border-radius: 4px; background-color: var(--color-white);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 2px solid var(--color-dark-lime);">
+            <span style="font-family: var(--font-pixel); font-size: 0.875rem; font-weight: bold;">PixelForge</span>
+            <div style="display: flex; gap: 1rem;">
+              <a href="#" style="font-family: var(--font-mono); font-size: 0.75rem; text-decoration: none; color: var(--color-black);">Home</a>
+              <a href="#" style="font-family: var(--font-mono); font-size: 0.75rem; text-decoration: none; color: var(--color-black);">Docs</a>
+            </div>
+            <button class="btn btn-primary" style="margin: 0;">Login</button>
+          </div>
+        </div>
+        <div class="code-block">
+&lt;Navbar
+  brand="PixelForge"
+  links={[
+    { label: 'Home', href: '/' },
+    { label: 'Docs', href: '/docs' },
+  ]}
+  rightElement={&lt;Button&gt;Login&lt;/Button&gt;}
+/&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <section>
+      <h2>Sidebar</h2>
+      <div class="card">
+        <div style="border: 2px solid var(--color-dark-lime); border-radius: 4px; overflow: hidden; display: flex;">
+          <div style="width: 200px; background-color: var(--color-light-bg); border-right: 2px solid var(--color-dark-lime); padding: 1rem;">
+            <div style="font-family: var(--font-pixel); font-size: 0.75rem; margin-bottom: 1rem; font-weight: bold;">Menu</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem;">🏠 Home</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; margin-top: 0.5rem; background-color: var(--color-lime); padding: 0.25rem;">⚙️ Settings</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; margin-top: 0.5rem;">ℹ️ About</div>
+          </div>
+          <div style="flex: 1; padding: 1rem;">
+            <p style="font-family: var(--font-mono); font-size: 0.75rem;">Content area</p>
+          </div>
+        </div>
+        <div class="code-block">
+&lt;Sidebar
+  brand="Menu"
+  items={[
+    { id: '1', label: 'Home', icon: '🏠' },
+    { id: '2', label: 'Settings', icon: '⚙️', active: true },
+  ]}
+/&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section>
+      <h2>Footer</h2>
+      <div class="card">
+        <div style="border: 2px solid var(--color-dark-lime); border-radius: 4px; background-color: var(--color-white); transition: all 0.3s;" id="footerPreview">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 1rem; padding: 1.5rem;">
+            <div>
+              <div style="font-family: var(--font-pixel); font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: bold;">Product</div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem;">Features</div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem;">Pricing</div>
+            </div>
+            <div>
+              <div style="font-family: var(--font-pixel); font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: bold;">Company</div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem;">About</div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem;">Contact</div>
+            </div>
+            <div>
+              <div style="font-family: var(--font-pixel); font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: bold;">Legal</div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem;">Privacy</div>
+              <div style="font-family: var(--font-mono); font-size: 0.7rem;">Terms</div>
+            </div>
+          </div>
+          <div style="border-top: 2px solid var(--color-dark-lime); padding: 1rem 1.5rem; text-align: center; font-family: var(--font-mono); font-size: 0.7rem;">
+            © 2024 PixelForge. All rights reserved.
+          </div>
+        </div>
+        <div class="code-block">
+&lt;Footer
+  brand="PixelForge"
+  copyright="© 2024 PixelForge. All rights reserved."
+  sections={[...]}
+/&gt;
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>PixelForge UI v1.0.0 — A retro-future design system</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      updateButtonText();
+    }
+
+    function updateButtonText() {
+      const btn = document.querySelector('.theme-toggle');
+      if (document.body.classList.contains('dark')) {
+        btn.textContent = '☀️ LIGHT MODE';
+      } else {
+        btn.textContent = '🌙 DARK MODE';
+      }
+    }
+
+    // Update footer preview on theme change
+    const originalToggle = window.toggleTheme;
+    window.toggleTheme = function() {
+      originalToggle();
+      updateFooterPreview();
+    }
+
+    function updateFooterPreview() {
+      const footerPreview = document.getElementById('footerPreview');
+      if (!footerPreview) return;
+      
+      if (document.body.classList.contains('dark')) {
+        footerPreview.style.backgroundColor = 'var(--color-dark-bg)';
+        footerPreview.style.borderColor = 'var(--color-lime)';
+        footerPreview.style.color = 'var(--color-white)';
+      } else {
+        footerPreview.style.backgroundColor = 'var(--color-white)';
+        footerPreview.style.borderColor = 'var(--color-dark-lime)';
+        footerPreview.style.color = 'var(--color-black)';
+      }
+    }
+
+    // Check saved theme preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark');
+    }
+    updateButtonText();
+    updateFooterPreview();
+  </script>
+</body>
+</html>
