@@ -1,5 +1,5 @@
 {
-  "name": "@pixelforge/ui",
+  "name": "pixelforge-ui",
   "version": "1.0.0",
   "description": "Retro-future design system with pixel-perfect components. Light & dark mode, Game Boy pastels, React + Tailwind.",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
     "components",
     "ui"
   ],
-  "author": "Your Name",
+  "author": "erregi86",
   "license": "MIT",
   "peerDependencies": {
     "react": "^18.0.0",
@@ -32,6 +32,7 @@
     "@types/node": "^20.0.0",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
+    "autoprefixer": "^10.4.27",
     "postcss": "^8.0.0",
     "tailwindcss": "^3.0.0",
     "tsup": "^8.5.1",
@@ -42,6 +43,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/pixelforge-ui"
+    "url": "git+https://github.com/yourusername/pixelforge-ui.git"
   }
 }

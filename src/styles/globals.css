@@ -83,7 +83,7 @@ a {
 
 /* Selection color */
 ::selection {
-  @apply bg-pixelforge-accent/30 text-pixelforge-black dark:text-pixelforge-white;
+  @apply bg-pixelforge-lime/30 text-pixelforge-black dark:text-pixelforge-white;
 }
 
 /* Scrollbar styling */
@@ -97,7 +97,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-pixelforge-gray rounded-px;
+  @apply bg-pixelforge-lime rounded-px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
