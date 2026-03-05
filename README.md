@@ -23,20 +23,14 @@ A **retro-future design system** with pixel-perfect components, Game Boy pastels
 ## 📦 Installation
 
 ```bash
-npm install @pixelforge/ui
-```
-
-or with yarn:
-
-```bash
-yarn add @pixelforge/ui
+npm install pixelforge-ui tailwindcss
 ```
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Setup Tailwind CSS
+### 1. Setup Tailwind CSS (if not already done)
 
 ```bash
 npm install -D tailwindcss postcss autoprefixer
@@ -48,32 +42,48 @@ npx tailwindcss init -p
 Update your `tailwind.config.js`:
 
 ```js
-import { colors, spacing, shadows } from '@pixelforge/ui'
-
 export default {
   content: [
+    './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/pixelforge-ui/dist/**/*.{js,mjs,d.ts}',
   ],
   theme: {
-    extend: {
-      colors,
-      spacing,
-      boxShadow: shadows,
-    },
+    extend: {},
   },
+  plugins: [],
 }
 ```
 
-### 3. Use Components
+### 3. Add CSS imports
+
+In your main CSS file or entry point:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+### 4. Use Components
 
 ```tsx
-import { Button } from '@pixelforge/ui'
-import '@pixelforge/ui/dist/index.css'
+import { Button, Card, Badge } from 'pixelforge-ui'
+import 'pixelforge-ui/dist/index.css'
 
 export default function App() {
-  return <Button>Press Start</Button>
+  return (
+    <div>
+      <Button variant="primary">Press Start</Button>
+      <Card variant="lime">
+        <p>Welcome to PixelForge UI!</p>
+      </Card>
+    </div>
+  )
 }
 ```
+
+That's it! ✨
 
 ---
 

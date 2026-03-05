@@ -1,10 +1,19 @@
+
 {
-  "name": "pixelforge-ui",
+  "name": "@pixelforge/ui",
   "version": "1.0.0",
   "description": "Retro-future design system with pixel-perfect components. Light & dark mode, Game Boy pastels, React + Tailwind.",
   "main": "dist/index.js",
-  "module": "dist/index.esm.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./dist/index.css": "./dist/index.css"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
@@ -21,28 +30,32 @@
     "components",
     "ui"
   ],
-  "author": "erregi86",
+  "author": "Your Name",
   "license": "MIT",
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "tailwindcss": "^3.0.0"
   },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": false
+    }
+  },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
-    "autoprefixer": "^10.4.27",
-    "postcss": "^8.0.0",
+    "typescript": "^5.0.0",
+    "tsup": "^7.0.0",
     "tailwindcss": "^3.0.0",
-    "tsup": "^8.5.1",
-    "typescript": "^5.0.0"
+    "postcss": "^8.0.0"
   },
   "files": [
     "dist"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/pixelforge-ui.git"
+    "url": "https://github.com/yourusername/pixelforge-ui"
   }
 }
